@@ -534,7 +534,7 @@ gettoken(char **ps, char *es, char **q, char **eq)
      3fc:	6104                	ld	s1,0(a0)
   while(s < es && strchr(whitespace, *s))
      3fe:	00002997          	auipc	s3,0x2
-     402:	41a98993          	addi	s3,s3,1050 # 2818 <whitespace>
+     402:	c0a98993          	addi	s3,s3,-1014 # 2008 <whitespace>
      406:	00b4fe63          	bgeu	s1,a1,422 <gettoken+0x42>
      40a:	0004c583          	lbu	a1,0(s1)
      40e:	854e                	mv	a0,s3
@@ -584,7 +584,7 @@ gettoken(char **ps, char *es, char **q, char **eq)
 
   while(s < es && strchr(whitespace, *s))
      464:	00002997          	auipc	s3,0x2
-     468:	3b498993          	addi	s3,s3,948 # 2818 <whitespace>
+     468:	ba498993          	addi	s3,s3,-1116 # 2008 <whitespace>
      46c:	0124fe63          	bgeu	s1,s2,488 <gettoken+0xa8>
      470:	0004c583          	lbu	a1,0(s1)
      474:	854e                	mv	a0,s3
@@ -635,9 +635,9 @@ gettoken(char **ps, char *es, char **q, char **eq)
      4cc:	f8e787e3          	beq	a5,a4,45a <gettoken+0x7a>
     while(s < es && !strchr(whitespace, *s) && !strchr(symbols, *s))
      4d0:	00002997          	auipc	s3,0x2
-     4d4:	34898993          	addi	s3,s3,840 # 2818 <whitespace>
+     4d4:	b3898993          	addi	s3,s3,-1224 # 2008 <whitespace>
      4d8:	00002a97          	auipc	s5,0x2
-     4dc:	338a8a93          	addi	s5,s5,824 # 2810 <symbols>
+     4dc:	b28a8a93          	addi	s5,s5,-1240 # 2000 <symbols>
      4e0:	0524f163          	bgeu	s1,s2,522 <gettoken+0x142>
      4e4:	0004c583          	lbu	a1,0(s1)
      4e8:	854e                	mv	a0,s3
@@ -693,7 +693,7 @@ peek(char **ps, char *es, char *toks)
      544:	6104                	ld	s1,0(a0)
   while(s < es && strchr(whitespace, *s))
      546:	00002997          	auipc	s3,0x2
-     54a:	2d298993          	addi	s3,s3,722 # 2818 <whitespace>
+     54a:	ac298993          	addi	s3,s3,-1342 # 2008 <whitespace>
      54e:	00b4fe63          	bgeu	s1,a1,56a <peek+0x3e>
      552:	0004c583          	lbu	a1,0(s1)
      556:	854e                	mv	a0,s3
@@ -1389,8 +1389,8 @@ nulterminate(struct cmd *cmd)
      aba:	00000097          	auipc	ra,0x0
      abe:	3ae080e7          	jalr	942(ra) # e68 <close>
   while(getcmd(buf, sizeof(buf)) >= 0){
-     ac2:	00002497          	auipc	s1,0x2
-     ac6:	d6e48493          	addi	s1,s1,-658 # 2830 <buf.0>
+     ac2:	00001497          	auipc	s1,0x1
+     ac6:	55e48493          	addi	s1,s1,1374 # 2020 <buf.0>
      aca:	06400913          	li	s2,100
     if(buf[0] == 'c' && buf[1] == 'd' && buf[2] == ' '){
      ace:	06300993          	li	s3,99
@@ -1418,8 +1418,8 @@ nulterminate(struct cmd *cmd)
      b0c:	0024c783          	lbu	a5,2(s1)
      b10:	fd4794e3          	bne	a5,s4,ad8 <main+0x4e>
       buf[strlen(buf)-1] = 0;  // chop \n
-     b14:	00002a97          	auipc	s5,0x2
-     b18:	d1ca8a93          	addi	s5,s5,-740 # 2830 <buf.0>
+     b14:	00001a97          	auipc	s5,0x1
+     b18:	50ca8a93          	addi	s5,s5,1292 # 2020 <buf.0>
      b1c:	8556                	mv	a0,s5
      b1e:	00000097          	auipc	ra,0x0
      b22:	0d2080e7          	jalr	210(ra) # bf0 <strlen>
@@ -1429,14 +1429,14 @@ nulterminate(struct cmd *cmd)
      b2e:	9abe                	add	s5,s5,a5
      b30:	000a8023          	sb	zero,0(s5)
       if(chdir(buf+3) < 0)
-     b34:	00002517          	auipc	a0,0x2
-     b38:	cff50513          	addi	a0,a0,-769 # 2833 <buf.0+0x3>
+     b34:	00001517          	auipc	a0,0x1
+     b38:	4ef50513          	addi	a0,a0,1263 # 2023 <buf.0+0x3>
      b3c:	00000097          	auipc	ra,0x0
      b40:	374080e7          	jalr	884(ra) # eb0 <chdir>
      b44:	fa0554e3          	bgez	a0,aec <main+0x62>
         fprintf(2, "cannot cd %s\n", buf+3);
-     b48:	00002617          	auipc	a2,0x2
-     b4c:	ceb60613          	addi	a2,a2,-789 # 2833 <buf.0+0x3>
+     b48:	00001617          	auipc	a2,0x1
+     b4c:	4db60613          	addi	a2,a2,1243 # 2023 <buf.0+0x3>
      b50:	00001597          	auipc	a1,0x1
      b54:	90058593          	addi	a1,a1,-1792 # 1450 <malloc+0x1fe>
      b58:	4509                	li	a0,2
@@ -1444,8 +1444,8 @@ nulterminate(struct cmd *cmd)
      b5e:	60e080e7          	jalr	1550(ra) # 1168 <fprintf>
      b62:	b769                	j	aec <main+0x62>
       runcmd(parsecmd(buf));
-     b64:	00002517          	auipc	a0,0x2
-     b68:	ccc50513          	addi	a0,a0,-820 # 2830 <buf.0>
+     b64:	00001517          	auipc	a0,0x1
+     b68:	4bc50513          	addi	a0,a0,1212 # 2020 <buf.0>
      b6c:	00000097          	auipc	ra,0x0
      b70:	e92080e7          	jalr	-366(ra) # 9fe <parsecmd>
      b74:	fffff097          	auipc	ra,0xfffff
@@ -2546,7 +2546,7 @@ free(void *ap)
     11d4:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
     11d8:	00001797          	auipc	a5,0x1
-    11dc:	6487b783          	ld	a5,1608(a5) # 2820 <freep>
+    11dc:	e387b783          	ld	a5,-456(a5) # 2010 <freep>
     11e0:	a02d                	j	120a <free+0x3e>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -2602,7 +2602,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
     1242:	00001717          	auipc	a4,0x1
-    1246:	5cf73f23          	sd	a5,1502(a4) # 2820 <freep>
+    1246:	dcf73723          	sd	a5,-562(a4) # 2010 <freep>
 }
     124a:	60a2                	ld	ra,8(sp)
     124c:	6402                	ld	s0,0(sp)
@@ -2634,7 +2634,7 @@ malloc(uint nbytes)
     126e:	894e                	mv	s2,s3
   if((prevp = freep) == 0){
     1270:	00001517          	auipc	a0,0x1
-    1274:	5b053503          	ld	a0,1456(a0) # 2820 <freep>
+    1274:	da053503          	ld	a0,-608(a0) # 2010 <freep>
     1278:	c905                	beqz	a0,12a8 <malloc+0x56>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -2663,7 +2663,7 @@ malloc(uint nbytes)
     }
     if(p == freep)
     129c:	00001497          	auipc	s1,0x1
-    12a0:	58448493          	addi	s1,s1,1412 # 2820 <freep>
+    12a0:	d7448493          	addi	s1,s1,-652 # 2010 <freep>
   if(p == (char*)-1)
     12a4:	5afd                	li	s5,-1
     12a6:	a089                	j	12e8 <malloc+0x96>
@@ -2673,9 +2673,9 @@ malloc(uint nbytes)
     12ae:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
     12b0:	00001797          	auipc	a5,0x1
-    12b4:	5e878793          	addi	a5,a5,1512 # 2898 <base>
+    12b4:	dd878793          	addi	a5,a5,-552 # 2088 <base>
     12b8:	00001717          	auipc	a4,0x1
-    12bc:	56f73423          	sd	a5,1384(a4) # 2820 <freep>
+    12bc:	d4f73c23          	sd	a5,-680(a4) # 2010 <freep>
     12c0:	e39c                	sd	a5,0(a5)
     base.s.size = 0;
     12c2:	0007a423          	sw	zero,8(a5)
@@ -2734,7 +2734,7 @@ malloc(uint nbytes)
     1326:	0137a423          	sw	s3,8(a5)
       freep = prevp;
     132a:	00001717          	auipc	a4,0x1
-    132e:	4ea73b23          	sd	a0,1270(a4) # 2820 <freep>
+    132e:	cea73323          	sd	a0,-794(a4) # 2010 <freep>
       return (void*)(p + 1);
     1332:	01078513          	addi	a0,a5,16
   }

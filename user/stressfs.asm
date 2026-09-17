@@ -1220,7 +1220,7 @@ free(void *ap)
  76a:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
  76e:	00001797          	auipc	a5,0x1
- 772:	ca27b783          	ld	a5,-862(a5) # 1410 <freep>
+ 772:	8927b783          	ld	a5,-1902(a5) # 1000 <freep>
  776:	a02d                	j	7a0 <free+0x3e>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -1276,7 +1276,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
  7d8:	00001717          	auipc	a4,0x1
- 7dc:	c2f73c23          	sd	a5,-968(a4) # 1410 <freep>
+ 7dc:	82f73423          	sd	a5,-2008(a4) # 1000 <freep>
 }
  7e0:	60a2                	ld	ra,8(sp)
  7e2:	6402                	ld	s0,0(sp)
@@ -1307,8 +1307,8 @@ malloc(uint nbytes)
  802:	2985                	addiw	s3,s3,1
  804:	894e                	mv	s2,s3
   if((prevp = freep) == 0){
- 806:	00001517          	auipc	a0,0x1
- 80a:	c0a53503          	ld	a0,-1014(a0) # 1410 <freep>
+ 806:	00000517          	auipc	a0,0x0
+ 80a:	7fa53503          	ld	a0,2042(a0) # 1000 <freep>
  80e:	c905                	beqz	a0,83e <malloc+0x56>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -1336,8 +1336,8 @@ malloc(uint nbytes)
       return (void*)(p + 1);
     }
     if(p == freep)
- 832:	00001497          	auipc	s1,0x1
- 836:	bde48493          	addi	s1,s1,-1058 # 1410 <freep>
+ 832:	00000497          	auipc	s1,0x0
+ 836:	7ce48493          	addi	s1,s1,1998 # 1000 <freep>
   if(p == (char*)-1)
  83a:	5afd                	li	s5,-1
  83c:	a089                	j	87e <malloc+0x96>
@@ -1346,10 +1346,10 @@ malloc(uint nbytes)
  842:	e456                	sd	s5,8(sp)
  844:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
- 846:	00001797          	auipc	a5,0x1
- 84a:	bda78793          	addi	a5,a5,-1062 # 1420 <base>
- 84e:	00001717          	auipc	a4,0x1
- 852:	bcf73123          	sd	a5,-1086(a4) # 1410 <freep>
+ 846:	00000797          	auipc	a5,0x0
+ 84a:	7ca78793          	addi	a5,a5,1994 # 1010 <base>
+ 84e:	00000717          	auipc	a4,0x0
+ 852:	7af73923          	sd	a5,1970(a4) # 1000 <freep>
  856:	e39c                	sd	a5,0(a5)
     base.s.size = 0;
  858:	0007a423          	sw	zero,8(a5)
@@ -1407,8 +1407,8 @@ malloc(uint nbytes)
         p->s.size = nunits;
  8bc:	0137a423          	sw	s3,8(a5)
       freep = prevp;
- 8c0:	00001717          	auipc	a4,0x1
- 8c4:	b4a73823          	sd	a0,-1200(a4) # 1410 <freep>
+ 8c0:	00000717          	auipc	a4,0x0
+ 8c4:	74a73023          	sd	a0,1856(a4) # 1000 <freep>
       return (void*)(p + 1);
  8c8:	01078513          	addi	a0,a5,16
   }

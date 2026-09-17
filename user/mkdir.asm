@@ -1163,7 +1163,7 @@ free(void *ap)
  6c8:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
  6cc:	00001797          	auipc	a5,0x1
- 6d0:	d447b783          	ld	a5,-700(a5) # 1410 <freep>
+ 6d0:	9347b783          	ld	a5,-1740(a5) # 1000 <freep>
  6d4:	a02d                	j	6fe <free+0x3e>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -1219,7 +1219,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
  736:	00001717          	auipc	a4,0x1
- 73a:	ccf73d23          	sd	a5,-806(a4) # 1410 <freep>
+ 73a:	8cf73523          	sd	a5,-1846(a4) # 1000 <freep>
 }
  73e:	60a2                	ld	ra,8(sp)
  740:	6402                	ld	s0,0(sp)
@@ -1251,7 +1251,7 @@ malloc(uint nbytes)
  762:	894e                	mv	s2,s3
   if((prevp = freep) == 0){
  764:	00001517          	auipc	a0,0x1
- 768:	cac53503          	ld	a0,-852(a0) # 1410 <freep>
+ 768:	89c53503          	ld	a0,-1892(a0) # 1000 <freep>
  76c:	c905                	beqz	a0,79c <malloc+0x56>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -1280,7 +1280,7 @@ malloc(uint nbytes)
     }
     if(p == freep)
  790:	00001497          	auipc	s1,0x1
- 794:	c8048493          	addi	s1,s1,-896 # 1410 <freep>
+ 794:	87048493          	addi	s1,s1,-1936 # 1000 <freep>
   if(p == (char*)-1)
  798:	5afd                	li	s5,-1
  79a:	a089                	j	7dc <malloc+0x96>
@@ -1290,9 +1290,9 @@ malloc(uint nbytes)
  7a2:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
  7a4:	00001797          	auipc	a5,0x1
- 7a8:	c7c78793          	addi	a5,a5,-900 # 1420 <base>
+ 7a8:	86c78793          	addi	a5,a5,-1940 # 1010 <base>
  7ac:	00001717          	auipc	a4,0x1
- 7b0:	c6f73223          	sd	a5,-924(a4) # 1410 <freep>
+ 7b0:	84f73a23          	sd	a5,-1964(a4) # 1000 <freep>
  7b4:	e39c                	sd	a5,0(a5)
     base.s.size = 0;
  7b6:	0007a423          	sw	zero,8(a5)
@@ -1350,8 +1350,8 @@ malloc(uint nbytes)
         p->s.size = nunits;
  81a:	0137a423          	sw	s3,8(a5)
       freep = prevp;
- 81e:	00001717          	auipc	a4,0x1
- 822:	bea73923          	sd	a0,-1038(a4) # 1410 <freep>
+ 81e:	00000717          	auipc	a4,0x0
+ 822:	7ea73123          	sd	a0,2018(a4) # 1000 <freep>
       return (void*)(p + 1);
  826:	01078513          	addi	a0,a5,16
   }

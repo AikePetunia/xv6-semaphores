@@ -25,7 +25,7 @@ cat(int fd)
 
   while((n = read(fd, buf, sizeof(buf))) > 0) {
   14:	00001917          	auipc	s2,0x1
-  18:	44c90913          	addi	s2,s2,1100 # 1460 <buf>
+  18:	ffc90913          	addi	s2,s2,-4 # 1010 <buf>
   1c:	20000a13          	li	s4,512
     if (write(1, buf, n) != n) {
   20:	4a85                	li	s5,1
@@ -1249,7 +1249,7 @@ free(void *ap)
  77c:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
  780:	00001797          	auipc	a5,0x1
- 784:	cd07b783          	ld	a5,-816(a5) # 1450 <freep>
+ 784:	8807b783          	ld	a5,-1920(a5) # 1000 <freep>
  788:	a02d                	j	7b2 <free+0x3e>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -1305,7 +1305,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
  7ea:	00001717          	auipc	a4,0x1
- 7ee:	c6f73323          	sd	a5,-922(a4) # 1450 <freep>
+ 7ee:	80f73b23          	sd	a5,-2026(a4) # 1000 <freep>
 }
  7f2:	60a2                	ld	ra,8(sp)
  7f4:	6402                	ld	s0,0(sp)
@@ -1336,8 +1336,8 @@ malloc(uint nbytes)
  814:	2985                	addiw	s3,s3,1
  816:	894e                	mv	s2,s3
   if((prevp = freep) == 0){
- 818:	00001517          	auipc	a0,0x1
- 81c:	c3853503          	ld	a0,-968(a0) # 1450 <freep>
+ 818:	00000517          	auipc	a0,0x0
+ 81c:	7e853503          	ld	a0,2024(a0) # 1000 <freep>
  820:	c905                	beqz	a0,850 <malloc+0x56>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -1365,8 +1365,8 @@ malloc(uint nbytes)
       return (void*)(p + 1);
     }
     if(p == freep)
- 844:	00001497          	auipc	s1,0x1
- 848:	c0c48493          	addi	s1,s1,-1012 # 1450 <freep>
+ 844:	00000497          	auipc	s1,0x0
+ 848:	7bc48493          	addi	s1,s1,1980 # 1000 <freep>
   if(p == (char*)-1)
  84c:	5afd                	li	s5,-1
  84e:	a089                	j	890 <malloc+0x96>
@@ -1376,9 +1376,9 @@ malloc(uint nbytes)
  856:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
  858:	00001797          	auipc	a5,0x1
- 85c:	e0878793          	addi	a5,a5,-504 # 1660 <base>
- 860:	00001717          	auipc	a4,0x1
- 864:	bef73823          	sd	a5,-1040(a4) # 1450 <freep>
+ 85c:	9b878793          	addi	a5,a5,-1608 # 1210 <base>
+ 860:	00000717          	auipc	a4,0x0
+ 864:	7af73023          	sd	a5,1952(a4) # 1000 <freep>
  868:	e39c                	sd	a5,0(a5)
     base.s.size = 0;
  86a:	0007a423          	sw	zero,8(a5)
@@ -1436,8 +1436,8 @@ malloc(uint nbytes)
         p->s.size = nunits;
  8ce:	0137a423          	sw	s3,8(a5)
       freep = prevp;
- 8d2:	00001717          	auipc	a4,0x1
- 8d6:	b6a73f23          	sd	a0,-1154(a4) # 1450 <freep>
+ 8d2:	00000717          	auipc	a4,0x0
+ 8d6:	72a73723          	sd	a0,1838(a4) # 1000 <freep>
       return (void*)(p + 1);
  8da:	01078513          	addi	a0,a5,16
   }

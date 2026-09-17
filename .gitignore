@@ -1,0 +1,8 @@
+user/*.o
+kernel/*.o
+
+*.o
+*.d
+*.asm
+*.sym
+*_

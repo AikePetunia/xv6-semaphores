@@ -24,7 +24,7 @@ do_rand(unsigned long *ctx)
        8:	611c                	ld	a5,0(a0)
        a:	0017d693          	srli	a3,a5,0x1
        e:	c0000737          	lui	a4,0xc0000
-      12:	0705                	addi	a4,a4,1 # ffffffffc0000001 <base+0xffffffffbfffd719>
+      12:	0705                	addi	a4,a4,1 # ffffffffc0000001 <base+0xffffffffbfffdbf9>
       14:	1706                	slli	a4,a4,0x21
       16:	0725                	addi	a4,a4,9
       18:	02e6b733          	mulhu	a4,a3,a4
@@ -37,9 +37,9 @@ do_rand(unsigned long *ctx)
     hi = x / 127773;
     lo = x % 127773;
       2c:	1fe406b7          	lui	a3,0x1fe40
-      30:	b7968693          	addi	a3,a3,-1159 # 1fe3fb79 <base+0x1fe3d291>
+      30:	b7968693          	addi	a3,a3,-1159 # 1fe3fb79 <base+0x1fe3d771>
       34:	41a70737          	lui	a4,0x41a70
-      38:	5af70713          	addi	a4,a4,1455 # 41a705af <base+0x41a6dcc7>
+      38:	5af70713          	addi	a4,a4,1455 # 41a705af <base+0x41a6e1a7>
       3c:	1702                	slli	a4,a4,0x20
       3e:	9736                	add	a4,a4,a3
       40:	02e79733          	mulh	a4,a5,a4
@@ -47,15 +47,15 @@ do_rand(unsigned long *ctx)
       46:	43f7d693          	srai	a3,a5,0x3f
       4a:	8f15                	sub	a4,a4,a3
       4c:	66fd                	lui	a3,0x1f
-      4e:	31d68693          	addi	a3,a3,797 # 1f31d <base+0x1ca35>
+      4e:	31d68693          	addi	a3,a3,797 # 1f31d <base+0x1cf15>
       52:	02d706b3          	mul	a3,a4,a3
       56:	8f95                	sub	a5,a5,a3
     x = 16807 * lo - 2836 * hi;
       58:	6691                	lui	a3,0x4
-      5a:	1a768693          	addi	a3,a3,423 # 41a7 <base+0x18bf>
+      5a:	1a768693          	addi	a3,a3,423 # 41a7 <base+0x1d9f>
       5e:	02d787b3          	mul	a5,a5,a3
       62:	76fd                	lui	a3,0xfffff
-      64:	4ec68693          	addi	a3,a3,1260 # fffffffffffff4ec <base+0xffffffffffffcc04>
+      64:	4ec68693          	addi	a3,a3,1260 # fffffffffffff4ec <base+0xffffffffffffd0e4>
       68:	02d70733          	mul	a4,a4,a3
       6c:	97ba                	add	a5,a5,a4
     if (x < 0)
@@ -92,7 +92,7 @@ rand(void)
       94:	0800                	addi	s0,sp,16
     return (do_rand(&rand_next));
       96:	00002517          	auipc	a0,0x2
-      9a:	44a50513          	addi	a0,a0,1098 # 24e0 <rand_next>
+      9a:	f6a50513          	addi	a0,a0,-150 # 2000 <rand_next>
       9e:	00000097          	auipc	ra,0x0
       a2:	f62080e7          	jalr	-158(ra) # 0 <do_rand>
 }
@@ -181,9 +181,9 @@ go(int which_child)
     iters++;
     if((iters % 500) == 0)
      152:	e353f7b7          	lui	a5,0xe353f
-     156:	7cf78793          	addi	a5,a5,1999 # ffffffffe353f7cf <base+0xffffffffe353cee7>
+     156:	7cf78793          	addi	a5,a5,1999 # ffffffffe353f7cf <base+0xffffffffe353d3c7>
      15a:	20c4a9b7          	lui	s3,0x20c4a
-     15e:	ba698993          	addi	s3,s3,-1114 # 20c49ba6 <base+0x20c472be>
+     15e:	ba698993          	addi	s3,s3,-1114 # 20c49ba6 <base+0x20c4779e>
      162:	1982                	slli	s3,s3,0x20
      164:	99be                	add	s3,s3,a5
      166:	1f400b13          	li	s6,500
@@ -191,7 +191,7 @@ go(int which_child)
      16a:	4b85                	li	s7,1
     int what = rand() % 23;
      16c:	b2164a37          	lui	s4,0xb2164
-     170:	2c9a0a13          	addi	s4,s4,713 # ffffffffb21642c9 <base+0xffffffffb21619e1>
+     170:	2c9a0a13          	addi	s4,s4,713 # ffffffffb21642c9 <base+0xffffffffb2161ec1>
      174:	4ad9                	li	s5,22
      176:	00001917          	auipc	s2,0x1
      17a:	5ba90913          	addi	s2,s2,1466 # 1730 <malloc+0x410>
@@ -314,7 +314,7 @@ go(int which_child)
       write(fd, buf, sizeof(buf));
      2c2:	3e700613          	li	a2,999
      2c6:	00002597          	auipc	a1,0x2
-     2ca:	23a58593          	addi	a1,a1,570 # 2500 <buf.0>
+     2ca:	d5a58593          	addi	a1,a1,-678 # 2020 <buf.0>
      2ce:	8566                	mv	a0,s9
      2d0:	00001097          	auipc	ra,0x1
      2d4:	c5e080e7          	jalr	-930(ra) # f2e <write>
@@ -322,7 +322,7 @@ go(int which_child)
       read(fd, buf, sizeof(buf));
      2da:	3e700613          	li	a2,999
      2de:	00002597          	auipc	a1,0x2
-     2e2:	22258593          	addi	a1,a1,546 # 2500 <buf.0>
+     2e2:	d4258593          	addi	a1,a1,-702 # 2020 <buf.0>
      2e6:	8566                	mv	a0,s9
      2e8:	00001097          	auipc	ra,0x1
      2ec:	c3e080e7          	jalr	-962(ra) # f26 <read>
@@ -1105,8 +1105,8 @@ iter()
      b3a:	ed15                	bnez	a0,b76 <iter+0x74>
      b3c:	e84a                	sd	s2,16(sp)
     rand_next ^= 31;
-     b3e:	00002717          	auipc	a4,0x2
-     b42:	9a270713          	addi	a4,a4,-1630 # 24e0 <rand_next>
+     b3e:	00001717          	auipc	a4,0x1
+     b42:	4c270713          	addi	a4,a4,1218 # 2000 <rand_next>
      b46:	631c                	ld	a5,0(a4)
      b48:	01f7c793          	xori	a5,a5,31
      b4c:	e31c                	sd	a5,0(a4)
@@ -1141,8 +1141,8 @@ iter()
   if(pid2 == 0){
      b86:	ed0d                	bnez	a0,bc0 <iter+0xbe>
     rand_next ^= 7177;
-     b88:	00002697          	auipc	a3,0x2
-     b8c:	95868693          	addi	a3,a3,-1704 # 24e0 <rand_next>
+     b88:	00001697          	auipc	a3,0x1
+     b8c:	47868693          	addi	a3,a3,1144 # 2000 <rand_next>
      b90:	629c                	ld	a5,0(a3)
      b92:	6709                	lui	a4,0x2
      b94:	c0970713          	addi	a4,a4,-1015 # 1c09 <digits+0x421>
@@ -1219,8 +1219,8 @@ main()
     sleep(20);
      c16:	4951                	li	s2,20
     rand_next += 1;
-     c18:	00002497          	auipc	s1,0x2
-     c1c:	8c848493          	addi	s1,s1,-1848 # 24e0 <rand_next>
+     c18:	00001497          	auipc	s1,0x1
+     c1c:	3e848493          	addi	s1,s1,1000 # 2000 <rand_next>
      c20:	a829                	j	c3a <main+0x30>
       iter();
      c22:	00000097          	auipc	ra,0x0
@@ -2337,7 +2337,7 @@ free(void *ap)
     12a2:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
     12a6:	00001797          	auipc	a5,0x1
-    12aa:	24a7b783          	ld	a5,586(a5) # 24f0 <freep>
+    12aa:	d6a7b783          	ld	a5,-662(a5) # 2010 <freep>
     12ae:	a02d                	j	12d8 <free+0x3e>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -2393,7 +2393,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
     1310:	00001717          	auipc	a4,0x1
-    1314:	1ef73023          	sd	a5,480(a4) # 24f0 <freep>
+    1314:	d0f73023          	sd	a5,-768(a4) # 2010 <freep>
 }
     1318:	60a2                	ld	ra,8(sp)
     131a:	6402                	ld	s0,0(sp)
@@ -2425,7 +2425,7 @@ malloc(uint nbytes)
     133c:	894e                	mv	s2,s3
   if((prevp = freep) == 0){
     133e:	00001517          	auipc	a0,0x1
-    1342:	1b253503          	ld	a0,434(a0) # 24f0 <freep>
+    1342:	cd253503          	ld	a0,-814(a0) # 2010 <freep>
     1346:	c905                	beqz	a0,1376 <malloc+0x56>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -2454,7 +2454,7 @@ malloc(uint nbytes)
     }
     if(p == freep)
     136a:	00001497          	auipc	s1,0x1
-    136e:	18648493          	addi	s1,s1,390 # 24f0 <freep>
+    136e:	ca648493          	addi	s1,s1,-858 # 2010 <freep>
   if(p == (char*)-1)
     1372:	5afd                	li	s5,-1
     1374:	a089                	j	13b6 <malloc+0x96>
@@ -2464,9 +2464,9 @@ malloc(uint nbytes)
     137c:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
     137e:	00001797          	auipc	a5,0x1
-    1382:	56a78793          	addi	a5,a5,1386 # 28e8 <base>
+    1382:	08a78793          	addi	a5,a5,138 # 2408 <base>
     1386:	00001717          	auipc	a4,0x1
-    138a:	16f73523          	sd	a5,362(a4) # 24f0 <freep>
+    138a:	c8f73523          	sd	a5,-886(a4) # 2010 <freep>
     138e:	e39c                	sd	a5,0(a5)
     base.s.size = 0;
     1390:	0007a423          	sw	zero,8(a5)
@@ -2525,7 +2525,7 @@ malloc(uint nbytes)
     13f4:	0137a423          	sw	s3,8(a5)
       freep = prevp;
     13f8:	00001717          	auipc	a4,0x1
-    13fc:	0ea73c23          	sd	a0,248(a4) # 24f0 <freep>
+    13fc:	c0a73c23          	sd	a0,-1000(a4) # 2010 <freep>
       return (void*)(p + 1);
     1400:	01078513          	addi	a0,a5,16
   }
