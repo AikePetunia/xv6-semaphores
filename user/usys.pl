@@ -36,3 +36,9 @@ entry("getpid");
 entry("sbrk");
 entry("sleep");
 entry("uptime");
+
+# genera los .asm para hacer una funcion como "puente" entre C y CPU, creando usys.s
+entry("sem_open");
+entry("sem_close");
+entry("sem_up");
+entry("sem_down");
