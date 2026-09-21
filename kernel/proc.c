@@ -681,3 +681,38 @@ procdump(void)
     printf("\n");
   }
 }
+
+struct sem {
+  int value;             // Cantidad de fichas / ítems disponibles
+  int is_open;           // 1 si está creado, 0 si está libre para usar
+  struct spinlock lock;  // El patoba que cuida este semáforo en particular
+};
+
+// La tabla global: índices del 1 al 64 (el 0 queda sin uso)
+struct sem sem_table[65];
+
+// Abre y/o inicializa el semáforo “sem” con un valor arbitrario “value”.
+int ksem_open(sem, value) {
+  return 0;
+}
+
+// libera el semáforo “sem”.
+int ksem_close(sem) {
+  return 0;
+}
+
+//  Libera / señala el semáforo sem: incrementa su contador en 1. 
+// Si había procesos bloqueados esperando (porque hicieron sem_down cuando el valor era 0), 
+// los despierta para que puedan continuar. El valor puede superar el valor con el que se abrió el semáforo
+int ksem_up(sem) {
+  return 0;
+}
+
+// Toma / espera el semáforo sem. Si el valor es mayor que 0, lo decrementa en 1 y sigue. 
+// Si el valor es 0, el proceso se bloquea hasta que otro proceso haga sem_up 
+// (o hasta que el semáforo se cierre). El valor del semáforo nunca puede ser menor a 0.
+int ksem_down(sem) {
+  return 0;
+}
+
+

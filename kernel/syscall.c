@@ -80,6 +80,7 @@ argstr(int n, char *buf, int max)
 }
 
 // Prototypes for the functions that handle system calls.
+// de estas sycalls, algunas van a sysfile (manejo de archivos) y otras sysproc (manejo de procesos)
 extern uint64 sys_fork(void);
 extern uint64 sys_exit(void);
 extern uint64 sys_wait(void);
@@ -101,6 +102,7 @@ extern uint64 sys_unlink(void);
 extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
+// los semaforos son modificadores de procesos (mecanismos de sincronización).
 // declara los prototipos del kernel que procesan las syscalls
 // retornan un entero sin signo de 64 bits que es un registro del procesador
 // codigo de exito/error o direcciones de memoria si hace falta 
