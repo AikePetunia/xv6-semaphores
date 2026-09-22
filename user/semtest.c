@@ -8,7 +8,7 @@
  * sem_init(), el alias de abajo permite correr los tests igual.
  */
 #ifndef sem_open
-#define sem_open sem_init
+// #define sem_open sem_init
 #endif
 
 #define TEST_SEM 1
