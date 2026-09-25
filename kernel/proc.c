@@ -693,12 +693,39 @@ struct sem sem_table[65];
 
 // Abre y/o inicializa el semáforo “sem” con un valor arbitrario “value”.
 int ksem_open(int sem, int value) {
-  return 0;
+  if (sem < 1 || sem > 64 || value < 0) return 0;
+  acquire(&sem_table[sem].lock);
+  if (sem_table[sem].is_open) {
+    release(&sem_table[sem].lock);
+    return 0;
+  }
+  sem_table[sem].is_open = 1;
+  sem_table[sem].value = value;
+
+  release(&sem_table[sem].lock);
+
+  return sem;
 }
 
 // libera el semáforo “sem”.
 int ksem_close(int sem) {
-  return 0;
+  if (sem < 1 || sem > 64){
+     return 0;}
+
+  acquire(&sem_table[sem].lock);
+
+  if (!sem_table[sem].is_open) {
+    release(&sem_table[sem].lock);
+    return 0;
+  }
+
+  sem_table[sem].is_open = 0;
+  sem_table[sem].value = 0;
+  
+  wakeup(&sem_table[sem]);
+  release(&sem_table[sem].lock);
+
+  return sem;
 }
 
 //  Libera / señala el semáforo sem: incrementa su contador en 1. 
