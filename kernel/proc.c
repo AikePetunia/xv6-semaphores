@@ -751,7 +751,25 @@ if (sem < 1 || sem > 64) {
 // Si el valor es 0, el proceso se bloquea hasta que otro proceso haga sem_up 
 // (o hasta que el semáforo se cierre). El valor del semáforo nunca puede ser menor a 0.
 int ksem_down(int sem) {
-  return 0;
+ if (sem < 1 || sem > 64) {
+    return 0;
+  }
+
+  acquire(&sem_table[sem].lock);
+  if (!sem_table[sem].is_open) {
+    release(&sem_table[sem].lock);
+    return 0;}
+  while (sem_table[sem].value == 0) {
+    sleep(&sem_table[sem], &sem_table[sem].lock);
+    if (!sem_table[sem].is_open) {
+      release(&sem_table[sem].lock);
+      return 0;}
+  }
+  sem_table[sem].value--;
+
+  release(&sem_table[sem].lock);
+
+  return sem;
 }
 
 
