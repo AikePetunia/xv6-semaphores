@@ -732,7 +732,19 @@ int ksem_close(int sem) {
 // Si había procesos bloqueados esperando (porque hicieron sem_down cuando el valor era 0), 
 // los despierta para que puedan continuar. El valor puede superar el valor con el que se abrió el semáforo
 int ksem_up(int sem) {
-  return 0;
+if (sem < 1 || sem > 64) {
+    return 0;}
+  acquire(&sem_table[sem].lock);
+
+  if (!sem_table[sem].is_open || sem_table[sem].value >= SEM_VALUE_MAX) {
+    release(&sem_table[sem].lock);
+    return 0; }
+
+  sem_table[sem].value++;
+  wakeup(&sem_table[sem]);
+  release(&sem_table[sem].lock);
+
+  return sem;
 }
 
 // Toma / espera el semáforo sem. Si el valor es mayor que 0, lo decrementa en 1 y sigue. 
