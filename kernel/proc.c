@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#define SEM_VALUE_MAX 1000000
 
 struct cpu cpus[NCPU];
 
