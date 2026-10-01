@@ -1,74 +1,95 @@
 #include "kernel/types.h"
 #include "user/user.h"
 
-// Función auxiliar
-static int sem_get(int value) {
-    for (int id = 1; id < 65; id++) {
-        if (sem_open(id, value) > 0) {
-            return id;
-        }
+#define SEM_EMPTY 1
+#define SEM_FULL  2
+#define SEM_MUTEX 3
+
+void validate_inputs(int argc, char *argv[], int *B, int *N, int *P, int *C) {
+    if (argc != 3 && argc != 5) {
+        printf("ERROR: uso: prodcons B N | prodcons B N P C\n");
+        exit(1);
     }
-    return 0;
+
+    *B = atoi(argv[1]);
+    *N = atoi(argv[2]);
+    *P = 1;
+    *C = 1;
+    
+    if (argc == 5) {
+        *P = atoi(argv[3]);
+        *C = atoi(argv[4]);
+    }
+
+    if (*B < 1 || *N < 1 || *P < 1 || *C < 1) {
+        printf("ERROR: B y N deben ser enteros >= 1\n");
+        exit(1);
+    }
 }
 
 int main(int argc, char *argv[]){
-    if(argc < 3){
-        printf("ERROR: uso: prodcons B N");
+    int B, N, P, C;
+    validate_inputs(argc, argv, &B, &N, &P, &C);
+
+    int sem_empty = sem_open(SEM_EMPTY, B);
+    if (sem_empty == 0) {
+        printf("ERROR: al abrir el semaforo SEM_EMPTY\n");
         exit(1);
     }
 
-    int b = atoi(argv[1]);
-    int n = atoi(argv[2]);
-    if(b < 1 || n < 1){
-        printf("ERROR: B y N deben ser enteros >= 1");
+    int sem_full = sem_open(SEM_FULL, 0);
+    if (sem_full == 0) {
+        printf("ERROR: al abrir el semaforo SEM_FULL\n");
+        sem_close(sem_empty);
         exit(1);
     }
 
-    // Pedimos 3 semáforos libres
-    int sem_empty = sem_get(b);
-    int sem_full = sem_get(0);
-    int sem_mutex = sem_get(1);
-
-    if (sem_empty == 0 || sem_full == 0 || sem_mutex == 0) {
-        printf("ERROR: No se pudieron asignar semáforos\n");
+    int sem_mutex = sem_open(SEM_MUTEX, 1);
+    if (sem_mutex == 0) {
+        printf("ERROR: al abrir el semaforo SEM_MUTEX\n");
+        sem_close(sem_empty);
+        sem_close(sem_full);
         exit(1);
     }
 
-    // Crear el proceso hijo con fork()
     int pid = fork();
 
     if (pid < 0) {
         printf("ERROR: fallo el fork\n");
+        sem_close(sem_empty);
+        sem_close(sem_full);
+        sem_close(sem_mutex);
         exit(1);
     }
 
-    if(pid == 0){
+    if (pid == 0) {
         // Hijo (consumidor)
-        for(int i = 0; i < n; i++){
+        for (int i = 0; i < N; i++) {
             sem_down(sem_full);
             sem_down(sem_mutex);
-            printf("consume %d pid=%d\n", i, getpid());
+            printf("consume pid=%d\n", getpid());
             sem_up(sem_mutex);
             sem_up(sem_empty);
         }
         exit(0);
     } else {
         // Padre (productor)
-        for(int i = 0; i < n; i++){
+        for (int k = 1; k <= N; k++) {
             sem_down(sem_empty);
             sem_down(sem_mutex);
-            printf("produce %d pid=%d\n", i, getpid());
+            printf("produce %d pid=%d\n", k, getpid());
             sem_up(sem_mutex);
             sem_up(sem_full);
         }
 
-        // Esperamos que el hijo termine antes de continuar
+        // Esperar a que el consumidor (el hijo) termine
         wait(0);
 
-        // Liberamos semáforos al terminar
+        // Liberar semáforos para nuevos usos
         sem_close(sem_empty);
         sem_close(sem_full);
         sem_close(sem_mutex);
     }
+
     exit(0);
 }
