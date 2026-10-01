@@ -5,6 +5,22 @@
 #define SEM_FULL  2
 #define SEM_MUTEX 3
 
+void consumer(int sem_full, int sem_mutex, int sem_empty) {
+    sem_down(sem_full);
+    sem_down(sem_mutex);
+    printf("consume pid=%d\n", getpid());
+    sem_up(sem_mutex);
+    sem_up(sem_empty);
+}
+
+void productor(int sem_full, int sem_mutex, int k, int sem_empty) {
+    sem_down(sem_empty);
+    sem_down(sem_mutex);
+    printf("produce %d pid=%d\n", k, getpid());
+    sem_up(sem_mutex);
+    sem_up(sem_full);
+}
+
 void validate_inputs(int argc, char *argv[], int *B, int *N, int *P, int *C) {
     if (argc != 3 && argc != 5) {
         printf("ERROR: uso: prodcons B N | prodcons B N P C\n");
@@ -65,21 +81,13 @@ int main(int argc, char *argv[]){
     if (pid == 0) {
         // Hijo (consumidor)
         for (int i = 0; i < N; i++) {
-            sem_down(sem_full);
-            sem_down(sem_mutex);
-            printf("consume pid=%d\n", getpid());
-            sem_up(sem_mutex);
-            sem_up(sem_empty);
+            consumer(sem_full, sem_mutex, sem_empty);
         }
         exit(0);
     } else {
         // Padre (productor)
         for (int k = 1; k <= N; k++) {
-            sem_down(sem_empty);
-            sem_down(sem_mutex);
-            printf("produce %d pid=%d\n", k, getpid());
-            sem_up(sem_mutex);
-            sem_up(sem_full);
+            productor(sem_full, sem_mutex, k, sem_empty);
         }
 
         // Esperar a que el consumidor (el hijo) termine
@@ -93,3 +101,4 @@ int main(int argc, char *argv[]){
 
     exit(0);
 }
+

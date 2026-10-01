@@ -1,0 +1,47 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ prodcons 2 20 2 2; echo DONE
+produce 1 pid=4
+produce 2 pid=4
+consume pid=5
+consume pid=5
+produce 3 pid=4
+produce 4 pid=4
+consume pid=5
+consume pid=5
+produce 5 pid=4
+produce 6 pid=4
+consume pid=5
+consume pid=5
+produce 7 pid=4
+produce 8 pid=4
+consume pid=5
+consume pid=5
+produce 9 pid=4
+produce 10 pid=4
+consume pid=5
+consume pid=5
+produce 11 pid=4
+produce 12 pid=4
+consume pid=5
+consume pid=5
+produce 13 pid=4
+produce 14 pid=4
+consume pid=5
+consume pid=5
+produce 15 pid=4
+produce 16 pid=4
+consume pid=5
+consume pid=5
+produce 17 pid=4
+produce 18 pid=4
+consume pid=5
+consume pid=5
+produce 19 pid=4
+produce 20 pid=4
+consume pid=5
+consume pid=5
+DONE
+$ qemu-system-riscv64: terminating on signal 15 from pid 2662 (make)
