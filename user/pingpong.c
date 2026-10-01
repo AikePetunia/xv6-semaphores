@@ -21,8 +21,8 @@ int main(int argc, char *argv[]) {
     }
     
     int n = atoi(argv[1]);
-    if (n < 1) {
-        printf("ERROR: El numero de rounds tiene que ser mayor a 0\n");
+    if (n <= 1) {
+        printf("ERROR: El numero de rounds tiene que ser mayor a 1\n");
         exit(1);
     }
 
