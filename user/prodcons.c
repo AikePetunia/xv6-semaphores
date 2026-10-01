@@ -5,6 +5,22 @@
 #define SEM_FULL  2
 #define SEM_MUTEX 3
 
+void consumer(int sem_full, int sem_mutex, int sem_empty) {
+    sem_down(sem_full);
+    sem_down(sem_mutex);
+    printf("consume pid=%d\n", getpid());
+    sem_up(sem_mutex);
+    sem_up(sem_empty);
+}
+
+void productor(int sem_full, int sem_mutex, int k, int sem_empty) {
+    sem_down(sem_empty);
+    sem_down(sem_mutex);
+    printf("produce %d pid=%d\n", k, getpid());
+    sem_up(sem_mutex);
+    sem_up(sem_full);
+}
+
 void validate_inputs(int argc, char *argv[], int *B, int *N, int *P, int *C) {
     if (argc != 3 && argc != 5) {
         printf("ERROR: uso: prodcons B N | prodcons B N P C\n");
@@ -25,58 +41,63 @@ void validate_inputs(int argc, char *argv[], int *B, int *N, int *P, int *C) {
         printf("ERROR: B y N deben ser enteros >= 1\n");
         exit(1);
     }
- }
+}
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]){
     int B, N, P, C;
     validate_inputs(argc, argv, &B, &N, &P, &C);
 
     int sem_empty = sem_open(SEM_EMPTY, B);
     if (sem_empty == 0) {
-        printf("ERROR: Error al al abrir el semaforo para SEM_EMPTY");
+        printf("ERROR: al abrir el semaforo SEM_EMPTY\n");
         exit(1);
     }
 
     int sem_full = sem_open(SEM_FULL, 0);
     if (sem_full == 0) {
-        printf("ERROR: Error al al abrir el semaforo para SEM_FULL");
+        printf("ERROR: al abrir el semaforo SEM_FULL\n");
+        sem_close(sem_empty);
         exit(1);
     }
 
     int sem_mutex = sem_open(SEM_MUTEX, 1);
     if (sem_mutex == 0) {
-        printf("ERROR: Error al al abrir el semaforo para SEM_MUTEX");
+        printf("ERROR: al abrir el semaforo SEM_MUTEX\n");
+        sem_close(sem_empty);
+        sem_close(sem_full);
         exit(1);
     }
 
     int pid = fork();
 
-    if (pid == -1) {
-        printf("ERROR: Error al hacer fork()");
-        exit(1);  
-    } else if (pid > 1) {
-        // estoy en el padre
-        consumer(); 
-    }
-    else if (pid == 0) {
-        // estoy en el hijo
-        productor();
+    if (pid < 0) {
+        printf("ERROR: fallo el fork\n");
+        sem_close(sem_empty);
+        sem_close(sem_full);
+        sem_close(sem_mutex);
+        exit(1);
     }
 
+    if (pid == 0) {
+        // Hijo (consumidor)
+        for (int i = 0; i < N; i++) {
+            consumer(sem_full, sem_mutex, sem_empty);
+        }
+        exit(0);
+    } else {
+        // Padre (productor)
+        for (int k = 1; k <= N; k++) {
+            productor(sem_full, sem_mutex, k, sem_empty);
+        }
+
+        // Esperar a que el consumidor (el hijo) termine
+        wait(0);
+
+        // Liberar semáforos para nuevos usos
+        sem_close(sem_empty);
+        sem_close(sem_full);
+        sem_close(sem_mutex);
+    }
+
+    exit(0);
 }
-
-int consumer() {
-
-}
-
-int producer() {
-
-}
-
-
-
-  /*
- docker run -it --rm -v $(pwd):/home/xv6/xv6-riscv xv6-env-so
- make grade-final
- make clean
- */ 
